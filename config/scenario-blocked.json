@@ -1,0 +1,56 @@
+{
+  "dns": [
+    {
+      "type": "A",
+      "name": "www.blocked.com",
+      "value": "172.16.5.10"
+    },
+    {
+      "type": "A",
+      "name": "server.private",
+      "value": "10.0.1.20"
+    },
+    {
+      "type": "CNAME",
+      "name": "app.blocked.com",
+      "value": "www.blocked.com"
+    }
+  ],
+  "routes": [
+    {
+      "dest": "172.16.0.0/16",
+      "next_hop": "10.0.1.1",
+      "iface": "eth1"
+    },
+    {
+      "dest": "10.0.0.0/24",
+      "next_hop": "192.168.1.1",
+      "iface": "eth0"
+    },
+    {
+      "dest": "0.0.0.0/0",
+      "next_hop": "198.51.100.1",
+      "iface": "wan0"
+    }
+  ],
+  "firewall": [
+    {
+      "action": "deny",
+      "protocol": "TCP",
+      "src": "0.0.0.0/0",
+      "dst_ports": "23"
+    },
+    {
+      "action": "deny",
+      "protocol": "TCP",
+      "src": "203.0.113.0/24",
+      "dst_ports": "80"
+    },
+    {
+      "action": "allow",
+      "protocol": "TCP",
+      "src": "172.16.0.0/16",
+      "dst_ports": "1024-65535"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "dns": [
+    {
+      "type": "A",
+      "name": "www.example.com",
+      "value": "10.0.0.5"
+    },
+    {
+      "type": "A",
+      "name": "api.example.com",
+      "value": "10.0.0.6"
+    }
+  ],
+  "routes": [
+    {
+      "dest": "10.0.0.0/24",
+      "next_hop": "192.168.0.1",
+      "iface": "eth0"
+    },
+    {
+      "dest": "0.0.0.0/0",
+      "next_hop": "203.0.113.1",
+      "iface": "wan0"
+    }
+  ],
+  "firewall": [
+    {
+      "action": "deny",
+      "protocol": "TCP",
+      "src": "0.0.0.0/0",
+      "dst_ports": "22"
+    },
+    {
+      "action": "allow",
+      "protocol": "TCP",
+      "src": "10.0.0.0/24",
+      "dst_ports": "80-80"
+    },
+    {
+      "action": "allow",
+      "protocol": "UDP",
+      "src": "0.0.0.0/0",
+      "dst_ports": "53-53"
+    }
+  ]
+}
