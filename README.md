@@ -72,13 +72,15 @@ scenario-blocked.json	Firewall rule denies packet
 scenario-no-route.json	Routing failure scenario
 
 
-🔹 Testing & Outputs (Git Bash Executed ✔)
+🔹Testing & Outputs (Git Bash Executed ✔)
 Test Case 1️⃣ — Successful Delivery
+
 curl -X POST http://localhost:3000/trace -H "Content-Type: application/json" -d '{
  "src_ip":"192.168.1.10","dst":"www.example.com","dst_port":80,"protocol":"TCP","ttl":10
 }'
-Output:
 
+
+Output:
 [
   {"location":"DNS Resolver","action":"Resolved www.example.com to 10.0.0.5"},
   {"location":"Router eth0","action":"Forwarded to 192.168.0.1 via eth0; TTL now 9"},
@@ -88,12 +90,15 @@ Output:
 
 
 Test Case 2️⃣ — Firewall Block
+
+
 curl -X POST http://localhost:3000/trace -H "Content-Type: application/json" -d '{
  "src_ip":"203.0.113.25","dst":"www.blocked.com","dst_port":80,"protocol":"TCP","ttl":10,
  "scenario":"scenario-blocked.json"
 }'
-Output:
 
+
+Output:
 [
   {"location":"DNS Resolver","action":"Resolved www.blocked.com to 172.16.5.10"},
   {"location":"Router eth1","action":"Forwarded to 10.0.1.1 via eth1; TTL now 9"},
@@ -103,9 +108,13 @@ Output:
 
 
 Test Case 3️⃣ — TTL Expired
+
+
 curl -X POST http://localhost:3000/trace -H "Content-Type: application/json" -d '{
  "src_ip":"192.168.1.10","dst":"www.example.com","dst_port":80,"protocol":"TCP","ttl":1
 }'
+
+
 Output:
 [
   {"location":"DNS Resolver","action":"Resolved www.example.com to 10.0.0.5"},
@@ -115,9 +124,12 @@ Output:
 
 
 Test Case 4️⃣ — NXDOMAIN Response
+
 curl -X POST http://localhost:3000/trace -H "Content-Type: application/json" -d '{
  "src_ip":"192.168.1.10","dst":"fake.unknown","dst_port":80,"protocol":"TCP","ttl":5
 }'
+
+
 Output:
 [
   {"location":"DNS Resolver","action":"NXDOMAIN: fake.unknown"}
@@ -125,10 +137,14 @@ Output:
 
 
 Test Case 5️⃣ — No Route to Host
+
+
 curl -X POST http://localhost:3000/trace -H "Content-Type: application/json" -d '{
  "src_ip":"192.168.1.10","dst":"123.123.123.123","dst_port":80,
  "protocol":"TCP","ttl":5,"scenario":"scenario-no-route.json"
 }'
+
+
 Output:
 [
   {"location":"Input","action":"Destination provided as IP 123.123.123.123"},
